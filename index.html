@@ -4,122 +4,197 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>mercadoverdemdp — Próximamente</title>
+
   <!-- Coloca el archivo 'mercadoverdemdp.ico' en la misma carpeta que este HTML -->
   <link rel="icon" href="mercadoverdemdp.ico" />
+
   <style>
     :root{
-      --brand: #0FC26B; /* color extraído del logo (usa tu variante si lo prefieres) */
+      --brand: #0FC26B;
       --bg1: #071018;
       --bg2: #0b2a2a;
-      --glass: rgba(255,255,255,0.06);
       --text: #f7f9fb;
       --muted: rgba(255,255,255,0.75);
     }
-    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html,body{
+      height:100%;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
     body{
-      display:grid;place-items:center;
-      background: radial-gradient(1200px 600px at 10% 10%, rgba(15,194,107,0.06), transparent),
-                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(15,194,107,.06), transparent),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
       color:var(--text);
-      -webkit-font-smoothing:antialiased;
+      overflow:hidden;
     }
+
     .card{
-      width:min(880px, 94%);
-      padding: clamp(20px, 3.2vw, 48px);
+      width:min(880px,94%);
+      padding:clamp(24px,4vw,48px);
       border-radius:20px;
-      backdrop-filter: blur(6px) saturate(120%);
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
       text-align:center;
+      backdrop-filter:blur(8px);
+      background:linear-gradient(
+        180deg,
+        rgba(255,255,255,.03),
+        rgba(255,255,255,.01)
+      );
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
     }
-    .logo{width:76px;height:76px;border-radius:14px;display:inline-block;overflow:hidden;margin-bottom:12px}
-    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .logo{
+      width:80px;
+      height:80px;
+      margin:0 auto 16px;
+      overflow:hidden;
+      border-radius:16px;
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
     h1{
-      margin:0 0 6px 0;
-      font-size: clamp(34px, 6.8vw, 64px);
-      letter-spacing: -0.02em;
-      text-transform: lowercase;
-      color: var(--text);
+      font-size:clamp(34px,7vw,64px);
       font-weight:700;
+      letter-spacing:-.02em;
+      text-transform:lowercase;
     }
-    h1 .accent{color:var(--brand)}
-    p.sub{margin:0 0 22px 0;color:var(--muted);font-size:clamp(14px,2.2vw,18px)}
 
-    .countdown{
-      display:flex;gap:14px;justify-content:center;margin:18px 0 22px 0;flex-wrap:wrap;
+    .accent{
+      color:var(--brand);
     }
-    .unit{
-      min-width:90px;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      box-shadow: inset 0 -2px 6px rgba(0,0,0,0.25);
+
+    .underline{
+      width:160px;
+      height:6px;
+      margin:18px auto 24px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--brand),rgba(15,194,107,.4));
     }
-    .num{font-size: clamp(20px, 3.2vw, 30px); font-weight:700;color:var(--text)}
-    .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:6px}
 
-    .foot{margin-top:18px;color:var(--muted);font-size:14px}
-    a.ig{color:var(--brand);text-decoration:none;font-weight:600}
+    .sub{
+      color:var(--muted);
+      font-size:clamp(16px,2vw,20px);
+      margin-bottom:30px;
+    }
 
-    /* subtle animated gradient underline on the title */
-    .underline{display:inline-block;height:6px;width:60%;border-radius:999px;margin-top:12px;background:linear-gradient(90deg,var(--brand),rgba(15,194,107,0.6));opacity:0.95}
+    /* Barra de carga */
 
-    @media (max-width:520px){.unit{min-width:72px;padding:10px 12px}}
+    .loading{
+      width:min(420px,90%);
+      margin:0 auto 26px;
+    }
+
+    .loading-bar{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      overflow:hidden;
+      background:rgba(255,255,255,.08);
+      position:relative;
+    }
+
+    .loading-fill{
+      position:absolute;
+      left:0;
+      top:0;
+      width:35%;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(
+        90deg,
+        var(--brand),
+        #5dffb1
+      );
+      animation:loading 1.7s ease-in-out infinite;
+    }
+
+    @keyframes loading{
+      from{
+        transform:translateX(-120%);
+      }
+      to{
+        transform:translateX(380%);
+      }
+    }
+
+    .loading-text{
+      margin-top:20px;
+      font-size:20px;
+      font-weight:500;
+      color:var(--muted);
+    }
+
+    .foot{
+      margin-top:28px;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .ig{
+      color:var(--brand);
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .ig:hover{
+      text-decoration:underline;
+    }
   </style>
 </head>
+
 <body>
-  <main class="card" role="main">
-    <div class="logo" aria-hidden="true">
-      <!-- Muestra el logo (ej: mercadoverdemdp.ico) -->
-      <img src="mercadoverdemdp.ico" alt="logo mercadoverdemdp"/>
+
+<main class="card">
+
+  <div class="logo">
+    <img src="mercadoverdemdp.ico" alt="Logo Mercado Verde">
+  </div>
+
+  <h1><span class="accent">mercadoverde</span>mdp</h1>
+
+  <p class="sub">
+    Estamos preparando algo increíble.
+  </p>
+
+  <div class="loading">
+
+    <div class="loading-bar">
+      <div class="loading-fill"></div>
     </div>
-    <h1><span class="accent">mercadoverde</span>mdp</h1>
-    <div class="underline" aria-hidden="true"></div>
-    <p class="sub">El sitio está a punto de ser lanzado</p>
 
-    <div aria-live="polite" aria-atomic="true" class="countdown" id="countdown">
-      <div class="unit"><div class="num" id="days">0</div><div class="label">Días</div></div>
-      <div class="unit"><div class="num" id="hours">00</div><div class="label">Horas</div></div>
-      <div class="unit"><div class="num" id="minutes">00</div><div class="label">Min</div></div>
-      <div class="unit"><div class="num" id="seconds">00</div><div class="label">Seg</div></div>
-    </div>
+    <p class="loading-text">
+      🌱 ¡Pronto tendremos novedades!
+    </p>
 
-    <p class="foot">Mientras esperas visita nuestro Instagram: <a class="ig" href="https://instagram.com/mercadoverde.mdp" target="_blank" rel="noopener">instagram.com/mercadoverde.mdp</a></p>
-  </main>
+  </div>
 
-  <script>
-    // Cuenta regresiva: 3 días a partir del momento en que se abre la página.
-    // Si prefieres una fecha fija, reemplaza 'target' por: new Date('2025-09-18T12:00:00') por ejemplo.
-    const target = new Date('2025-09-18T00:00:00').getTime();
+  <p class="foot">
+    Mientras esperas, visita nuestro Instagram:
+    <br><br>
+    <a class="ig"
+       href="https://instagram.com/mercadoverde.mdp"
+       target="_blank"
+       rel="noopener">
+      @mercadoverde.mdp
+    </a>
+  </p>
 
-    function pad(n){return String(n).padStart(2,'0')}
+</main>
 
-    function updateCountdown(){
-      const now = Date.now();
-      let diff = target - now;
-
-      // si la fecha ya pasó, mostramos 0 y terminamos
-      if(diff <= 0){
-        document.getElementById('days').textContent = '-0';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000*60*60*24));
-      diff -= days * (1000*60*60*24);
-      const hours = Math.floor(diff / (1000*60*60));
-      diff -= hours * (1000*60*60);
-      const minutes = Math.floor(diff / (1000*60));
-      diff -= minutes * (1000*60);
-      const seconds = Math.floor(diff / 1000);
-
-      document.getElementById('days').textContent = days;
-      document.getElementById('hours').textContent = pad(hours);
-      document.getElementById('minutes').textContent = pad(minutes);
-      document.getElementById('seconds').textContent = pad(seconds);
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown,1000);
-  </script>
 </body>
 </html>
